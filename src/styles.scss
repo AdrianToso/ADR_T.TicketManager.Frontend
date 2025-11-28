@@ -1,0 +1,30 @@
+/* You can add global styles to this file, and also import other style files */
+html, body { height: 100%; }
+body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+
+.snackbar-success {
+  background-color: #4CAF50; /* Green */
+  color: white;
+}
+
+.snackbar-error {
+  background-color: #F44336; /* Red */
+  color: white;
+}
+
+.loading-overlay {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  // Fondo semi-transparente. Este fondo se ajustará con el tema oscuro/claro.
+  background: rgba(255, 255, 255, 0.7); // Fondo claro por defecto
+
+  // Estilos específicos para el tema oscuro (asegúrate de que esto esté después de los estilos base)
+  .dark-theme & {
+    background: rgba(0, 0, 0, 0.7); // Fondo oscuro en tema oscuro
+  }
+  z-index: 1000; // Asegura que esté por encima del contenido
+}

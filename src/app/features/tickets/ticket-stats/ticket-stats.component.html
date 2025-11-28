@@ -1,0 +1,91 @@
+<mat-grid-list
+  [cols]="gridColumns"
+  [rowHeight]="chartHeight + 'px'"
+  gutterSize="16px"
+>
+  <!-- Gráfico de Estado -->
+  <mat-grid-tile *ngIf="stateData().length">
+    <mat-card>
+      <mat-card-header>
+        <mat-card-title>Tickets por Estado</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <ngx-charts-pie-chart
+          [results]="stateData()"
+          [legend]="false"
+          [legendPosition]="legendPosition"
+          [labels]="true"
+          [view]="[chartHeight, chartHeight]"
+          [animations]="false"
+        >
+        </ngx-charts-pie-chart>
+      </mat-card-content>
+    </mat-card>
+  </mat-grid-tile>
+
+  <!-- Gráfico de Prioridad -->
+  <mat-grid-tile *ngIf="priorityData().length">
+    <mat-card>
+      <mat-card-header>
+        <mat-card-title>Tickets por Prioridad</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <ngx-charts-pie-chart
+          [results]="priorityData()"
+          [legend]="false"
+          [legendPosition]="legendPosition"
+          [labels]="true"
+          [view]="[chartHeight, chartHeight]"
+          [animations]="false"
+        >
+        </ngx-charts-pie-chart>
+      </mat-card-content>
+    </mat-card>
+  </mat-grid-tile>
+
+  <!-- Gráfico de Técnico -->
+  <mat-grid-tile *ngIf="techData().length">
+    <mat-card>
+      <mat-card-header>
+        <mat-card-title>Tickets por Técnico</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <ngx-charts-bar-vertical
+          [results]="techData()"
+          [legend]="false"
+          [xAxis]="true"
+          [yAxis]="true"
+          [showXAxisLabel]="true"
+          [showYAxisLabel]="true"
+          [xAxisLabel]="'Técnicos'"
+          [yAxisLabel]="'Tickets'"
+          [view]="[chartHeight, chartHeight]"
+          [animations]="false"
+        >
+        </ngx-charts-bar-vertical>
+      </mat-card-content>
+    </mat-card>
+  </mat-grid-tile>
+
+  <!-- Gráfico de Tiempo de Resolución -->
+  <mat-grid-tile [colspan]="gridColumns">
+    <mat-card>
+      <mat-card-header>
+        <mat-card-title>Tiempo de Resolución</mat-card-title>
+      </mat-card-header>
+      <mat-card-content class="line-chart-wrapper">
+        <ngx-charts-line-chart
+          [results]="resolutionTimeData()"
+          [legend]="false"
+          [showXAxisLabel]="true"
+          [showYAxisLabel]="true"
+          [xAxisLabel]="'Fecha'"
+          [yAxisLabel]="'Días promedio'"
+          [view]="[chartHeight, chartHeight]"
+          [animations]="false"
+        >
+        </ngx-charts-line-chart>
+      </mat-card-content>
+    </mat-card>
+  </mat-grid-tile>
+</mat-grid-list>

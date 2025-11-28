@@ -1,0 +1,73 @@
+<mat-card>
+  <mat-toolbar>
+    <span>Tickets</span>
+    <span class="spacer"></span>
+    <button mat-icon-button (click)="createTicket()">
+      <mat-icon>add</mat-icon>
+    </button>
+  </mat-toolbar>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Estado</mat-label>
+    <mat-select [ngModel]="statusFilter()" (ngModelChange)="statusFilter.set($event); applyFilter()">
+      <mat-option [value]="null">Todos</mat-option>
+      <mat-option *ngFor="let s of ticketStatuses" [value]="s">{{ s }}</mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <div *ngIf="isLoading()" class="loading">
+    <mat-progress-spinner mode="indeterminate"></mat-progress-spinner>
+  </div>
+
+  <table mat-table [dataSource]="tickets().data" class="mat-elevation-z8">
+    <!-- Titulo -->
+    <ng-container matColumnDef="titulo">
+      <th mat-header-cell *matHeaderCellDef> Título </th>
+      <td mat-cell *matCellDef="let el"> {{ el.titulo }} </td>
+    </ng-container>
+
+    <!-- Estado -->
+    <ng-container matColumnDef="estado">
+      <th mat-header-cell *matHeaderCellDef> Estado </th>
+      <td mat-cell *matCellDef="let el"> {{ el.estado }} </td>
+    </ng-container>
+
+    <!-- Prioridad -->
+    <ng-container matColumnDef="prioridad">
+      <th mat-header-cell *matHeaderCellDef> Prioridad </th>
+      <td mat-cell *matCellDef="let el"> {{ el.prioridad }} </td>
+    </ng-container>
+
+    <!-- Asignar -->
+    <ng-container matColumnDef="asignar">
+      <th mat-header-cell *matHeaderCellDef> Asignar </th>
+      <td mat-cell *matCellDef="let el">
+        <mat-form-field>
+          <mat-select placeholder="Técnico" (selectionChange)="assignTicket(el.id, $event.value)">
+            <mat-option *ngFor="let t of tecnicos()" [value]="t.id">{{ t.nombre }}</mat-option>
+          </mat-select>
+        </mat-form-field>
+      </td>
+    </ng-container>
+
+    <!-- Acciones -->
+    <ng-container matColumnDef="acciones">
+      <th mat-header-cell *matHeaderCellDef> Acciones </th>
+      <td mat-cell *matCellDef="let el">
+        <button mat-icon-button (click)="editTicket(el.id)"><mat-icon>edit</mat-icon></button>
+        <button mat-icon-button color="warn" (click)="deleteTicket(el.id)"><mat-icon>delete</mat-icon></button>
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+  </table>
+
+  <mat-paginator
+    [length]="tickets().totalRecords"
+    [pageIndex]="tickets().pageNumber - 1"
+    [pageSize]="tickets().pageSize"
+    [pageSizeOptions]="[5,10,25]"
+    (page)="onPageChange($event)">
+  </mat-paginator>
+</mat-card>

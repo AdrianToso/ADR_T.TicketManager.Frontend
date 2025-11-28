@@ -1,0 +1,11 @@
+{
+  "$schema": "node_modules/ng-openapi-gen/ng-openapi-gen-schema.json",
+  "input": "https://localhost:5001/swagger/v1/swagger.json",
+  "output": "src/app/core/api",
+  "useOptions": true,
+  "strict": false,
+  "removeUnusedModels": true,
+  "modelIndex": true,
+  "serviceIndex": true,
+  "skipValidation": true
+}
